@@ -46,7 +46,6 @@ def find_duplicated_products(file, product_name):
     duplicated_product = False
     product_file = open(file,"r")
     lines = product_file.readlines()
-    print(lines)
     product_file.close()
 
     for line in lines:
@@ -76,6 +75,13 @@ def add_product(file:str):
     else:
         print("El producto ya se ha añadido anteriormente...\n")
 
+def check_products_saved(file):
+    products_file = open(file,"r")
+    lines = products_file.readlines()
+    print(f"Hay un total de {len(lines)-1} productos guardados en el fichero.\n")
+    for line in lines:
+        print(line)
+
 print("\n")
 print("---------------------------------------------------")
 print("Te doy la bienvenida al programa de ventas de avcenal.dev")
@@ -92,7 +98,7 @@ while option != "S":
         case "A":
             add_product(file)
         case "C":
-            pass
+            check_products_saved(file)
         case "U":
             pass
         case "E":
