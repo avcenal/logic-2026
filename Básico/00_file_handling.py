@@ -11,6 +11,7 @@
 * Borra el fichero.
 """
 from os import remove
+import re
 
 full_name = "Alex Valderrama"
 age = 42
@@ -49,7 +50,7 @@ def find_duplicated_products(file, product_name):
     product_file.close()
 
     for line in lines:
-        if product_name in line:
+        if product_name == line.split(",")[0]:
             duplicated_product= True
     return duplicated_product
 
@@ -82,6 +83,22 @@ def check_products_saved(file):
     for line in lines:
         print(line)
 
+def delete_product(file):
+    product_name = input("Dime el nombre del producto a borrar: ")
+    products_file = open(file, "r")
+    lines = products_file.readlines()
+    products_file.close()
+    for line in lines:
+        if product_name == line.split(",")[0]:
+            lines.pop(lines.index(line))
+            products_file = open(file, "w")
+            products_file.writelines(lines)
+            products_file.close()
+            print(f"Producto {product_name} borrado del archivo...\n")
+            return
+    print(f"Parece que el producto \"{product_name}\" que has introducido no está en el archivo\n")
+    return
+
 print("\n")
 print("---------------------------------------------------")
 print("Te doy la bienvenida al programa de ventas de avcenal.dev")
@@ -102,8 +119,8 @@ while option != "S":
         case "U":
             pass
         case "E":
-            pass
+            delete_product(file)
         case "S":
             pass
         case _:
-            print("La opción elegida no es válida...")
+            print("La opción elegida no es válida...\n")
