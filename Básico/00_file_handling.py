@@ -119,6 +119,7 @@ def calculate_total_product(file):
     product_name = input("Dime el nombre del producto del que quieres el total: ")
     products_file = open(file, "r")
     lines = products_file.readlines()
+    products_file.close()
     for line in lines:
         if product_name == line.split(",")[0]:
             print(f"El total de venta para el producto {product_name} es de {int(line.split(",")[1]) * float(line.split(",")[2].replace(" EUR\n",""))} EUR\n")
