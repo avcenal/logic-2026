@@ -11,7 +11,6 @@
 * Borra el fichero.
 """
 from os import remove
-import re
 
 full_name = "Alex Valderrama"
 age = 42
@@ -116,6 +115,27 @@ def update_product(file):
             return
     print(f"El producto {product_name} no está en el listado...\n")
 
+def calculate_total_product(file):
+    product_name = input("Dime el nombre del producto del que quieres el total: ")
+    products_file = open(file, "r")
+    lines = products_file.readlines()
+    for line in lines:
+        if product_name == line.split(",")[0]:
+            print(f"El total de venta para el producto {product_name} es de {int(line.split(",")[1]) * float(line.split(",")[2].replace(" EUR\n",""))} EUR\n")
+            return
+    print(f"El producto {product_name} no se encuentra en el listado...\n")
+    return
+
+def calculate_full_total(file):
+    total = 0.0
+    products_file = open(file, "r")
+    lines = products_file.readlines()
+    products_file.close()
+    lines.pop(0)
+    for line in lines:
+        total += int(line.split(",")[1]) * float(line.split(",")[2].replace(" EUR\n",""))
+    print(f"El total de la venta actualmente es de {total} EUR.\n")
+
 print("\n")
 print("---------------------------------------------------")
 print("Te doy la bienvenida al programa de ventas de avcenal.dev")
@@ -126,7 +146,7 @@ with open(file, "w+") as products_file:
     products_file.write("PRODUCT NAME, QUANTITY SOLD, SALE PRICE\n")
 
 while option != "S":
-    print("¿Qué quieres hacer?\n- Añadir producto (A)\n- Consultar Productos (C)\n- Actualizar Producto (U)\n- Eliminar Producto (E)\n- Salir (S)\n")
+    print("¿Qué quieres hacer?\n- Añadir producto (A)\n- Consultar Productos (C)\n- Actualizar Producto (U)\n- Eliminar Producto (E)\n- Calcular venta por producto (P)\n- Calcular venta total (T)\n- Salir (S)\n")
     option = input("Escribe tu opción: ").upper()
     match option:
         case "A":
@@ -137,6 +157,10 @@ while option != "S":
             update_product(file)
         case "E":
             delete_product(file)
+        case "P":
+            calculate_total_product(file)
+        case "T":
+            calculate_full_total(file)
         case "S":
             remove(file)
             print("Gracias por utilizar este sistema. Hasta pronto.\n")
