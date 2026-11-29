@@ -42,24 +42,39 @@ actualizar, eliminar productos y salir.
 - También debe poseer opciones para calcular la venta total y por producto.
 - La opción salir borra el .txt.
 """
+def find_duplicated_products(file, product_name):
+    duplicated_product = False
+    product_file = open(file,"r")
+    lines = product_file.readlines()
+    print(lines)
+    product_file.close()
+
+    for line in lines:
+        if product_name in line:
+            duplicated_product= True
+    return duplicated_product
+
 def add_product(file:str):
     quantity_sold = 0
     product_price = 0
     product_name = input ("Dime el nombre del producto: ")
-    try:
-        quantity_sold = int(input("Ahora la cantidad que se ha vendido: "))
-    except ValueError:
-        while quantity_sold == 0:
-            quantity_sold = int(input("Debes introducir la cifra que se ha vendido de este producto: "))
-    
-    try:
-        product_price = float(input("Y finalmenre el precio al que se ha vendido el producto: "))
-    except ValueError:
-        while product_price == 0:
-            product_price = float(input("Para el precio solo debes introducir solo cifras: "))
-    
-    with open (file, "w+") as file:
-        file.write(f"{product_name}, {quantity_sold}, {product_price} EUR\n")
+    if not find_duplicated_products(file, product_name):
+        try:
+            quantity_sold = int(input("Ahora la cantidad que se ha vendido: "))
+        except ValueError:
+            while quantity_sold == 0:
+                quantity_sold = int(input("Debes introducir la cifra que se ha vendido de este producto: "))
+        
+        try:
+            product_price = float(input("Y finalmenre el precio al que se ha vendido el producto: "))
+        except ValueError:
+            while product_price == 0:
+                product_price = float(input("Para el precio solo debes introducir solo cifras: "))
+        
+        with open (file, "a") as products_file:
+            products_file.write(f"{product_name}, {quantity_sold}, {product_price} EUR\n")
+    else:
+        print("El producto ya se ha añadido anteriormente...\n")
 
 print("\n")
 print("---------------------------------------------------")
@@ -67,6 +82,9 @@ print("Te doy la bienvenida al programa de ventas de avcenal.dev")
 print("\n")
 option = ""
 file = "products.txt"
+with open(file, "w+") as products_file:
+    products_file.write("PRODUCT NAME, QUANTITY SOLD, SALE PRICE\n")
+
 while option != "S":
     print("¿Qué quieres hacer?\n- Añadir producto (A)\n- Consultar Productos (C)\n- Actualizar Producto (U)\n- Eliminar Producto (E)\n- Salir (S)\n")
     option = input("Escribe tu opción: ").upper()
