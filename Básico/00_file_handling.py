@@ -33,9 +33,7 @@ remove("avcenal.txt")
 
 """
 * DIFICULTAD EXTRA (opcional):
-* Desarrolla un programa de gestión de ventas que almacena
-sus datos
-en un
+* Desarrolla un programa de gestión de ventas que almacena sus datos en un
 * archivo .txt.
 * - Cada producto se guarda en una línea del arhivo de la siguiente manera:
 [nombre_producto], [cantidad_vendida], [precio].
@@ -44,3 +42,44 @@ actualizar, eliminar productos y salir.
 - También debe poseer opciones para calcular la venta total y por producto.
 - La opción salir borra el .txt.
 """
+def add_product(file:str):
+    quantity_sold = 0
+    product_price = 0
+    product_name = input ("Dime el nombre del producto: ")
+    try:
+        quantity_sold = int(input("Ahora la cantidad que se ha vendido: "))
+    except ValueError:
+        while quantity_sold == 0:
+            quantity_sold = int(input("Debes introducir la cifra que se ha vendido de este producto: "))
+    
+    try:
+        product_price = float(input("Y finalmenre el precio al que se ha vendido el producto: "))
+    except ValueError:
+        while product_price == 0:
+            product_price = float(input("Para el precio solo debes introducir solo cifras: "))
+    
+    with open (file, "w+") as file:
+        file.write(f"{product_name}, {quantity_sold}, {product_price} EUR\n")
+
+print("\n")
+print("---------------------------------------------------")
+print("Te doy la bienvenida al programa de ventas de avcenal.dev")
+print("\n")
+option = ""
+file = "products.txt"
+while option != "S":
+    print("¿Qué quieres hacer?\n- Añadir producto (A)\n- Consultar Productos (C)\n- Actualizar Producto (U)\n- Eliminar Producto (E)\n- Salir (S)\n")
+    option = input("Escribe tu opción: ").upper()
+    match option:
+        case "A":
+            add_product(file)
+        case "C":
+            pass
+        case "U":
+            pass
+        case "E":
+            pass
+        case "S":
+            pass
+        case _:
+            print("La opción elegida no es válida...")
