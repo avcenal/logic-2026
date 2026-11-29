@@ -99,6 +99,23 @@ def delete_product(file):
     print(f"Parece que el producto \"{product_name}\" que has introducido no está en el archivo\n")
     return
 
+def update_product(file):
+    product_name = input("Especifica el producto a actualizar: ")
+    products_file = open(file, "r")
+    lines = products_file.readlines()
+    products_file.close()
+    for line in lines:
+        if product_name == line.split(",")[0]:
+            quantity_sold = int(input("Confirma las unidades vendidas: "))
+            product_price = float(input("Y también confirma el precio unitario del producto: "))
+            lines.insert(lines.index(line),f"{product_name}, {quantity_sold}, {product_price} EUR\n")
+            lines.pop(lines.index(line))
+            products_file = open(file, "w")
+            products_file.writelines(lines)
+            products_file.close()
+            return
+    print(f"El producto {product_name} no está en el listado...\n")
+
 print("\n")
 print("---------------------------------------------------")
 print("Te doy la bienvenida al programa de ventas de avcenal.dev")
@@ -117,10 +134,11 @@ while option != "S":
         case "C":
             check_products_saved(file)
         case "U":
-            pass
+            update_product(file)
         case "E":
             delete_product(file)
         case "S":
-            pass
+            remove(file)
+            print("Gracias por utilizar este sistema. Hasta pronto.\n")
         case _:
             print("La opción elegida no es válida...\n")
